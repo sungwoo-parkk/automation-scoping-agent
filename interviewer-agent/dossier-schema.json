@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutomationDiscoveryDossier",
+  "type": "object",
+  "required": [
+    "project_name",
+    "respondent_role",
+    "experience_level",
+    "process_summary",
+    "purpose_known",
+    "steps",
+    "baseline_metrics",
+    "exceptions_and_hitl",
+    "end_user_preferences",
+    "data_sensitivity_flags"
+  ],
+  "properties": {
+    "project_name": { "type": "string" },
+    "respondent_role": { "type": "string" },
+    "experience_level": {
+      "type": "string",
+      "enum": ["new (<6m)", "intermediate", "tenured_sme"]
+    },
+    "learned_from": { "type": ["string", "null"] },
+    "process_summary": { "type": "string" },
+    "purpose_known": { "type": "boolean" },
+    "purpose_why": { "type": ["string", "null"] },
+    "downstream_recipient": { "type": ["string", "null"] },
+    "escalation_sme": { "type": ["string", "null"] },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_number", "action", "system_or_input", "is_fragile_interface", "purpose_status"],
+        "properties": {
+          "step_number": { "type": "integer", "minimum": 1 },
+          "action": { "type": "string" },
+          "system_or_input": { "type": "string" },
+          "is_fragile_interface": { "type": "boolean" },
+          "fragility_note": { "type": ["string", "null"] },
+          "purpose_status": {
+            "type": "string",
+            "enum": ["known", "unknown_needs_audit"]
+          }
+        }
+      }
+    },
+    "workarounds_and_variations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "baseline_metrics": {
+      "type": "object",
+      "required": ["frequency", "cases_per_week", "minutes_per_case"],
+      "properties": {
+        "frequency": {
+          "type": "string",
+          "enum": ["daily", "weekly", "ad_hoc"]
+        },
+        "cases_per_week": { "type": "number", "minimum": 0 },
+        "minutes_per_case": { "type": "number", "minimum": 0 }
+      }
+    },
+    "exceptions_and_hitl": {
+      "type": "object",
+      "required": ["common_failures", "must_require_human_review"],
+      "properties": {
+        "common_failures": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "must_require_human_review": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "estimated_exception_rate_pct": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "end_user_preferences": {
+      "type": "object",
+      "required": ["preferred_output_channel", "verification_need", "adoption_dealbreaker"],
+      "properties": {
+        "preferred_output_channel": { "type": "string" },
+        "verification_need": { "type": "string" },
+        "adoption_dealbreaker": { "type": "string" }
+      }
+    },
+    "data_sensitivity_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recording_or_sample": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["teams_recording", "screenshots", "sample_text", "none"]
+        },
+        "location_or_notes": { "type": ["string", "null"] }
+      }
+    },
+    "checklist_tier_hints": {
+      "type": "object",
+      "properties": {
+        "process_discovery": { "type": "string", "enum": ["Deep", "Light", "N/A"] },
+        "risk_compliance_security": { "type": "string", "enum": ["Deep", "Light", "N/A"] },
+        "exception_handling_hitl": { "type": "string", "enum": ["Deep", "Light", "N/A"] }
+      }
+    }
+  }
+}
